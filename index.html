@@ -139,7 +139,7 @@ setTimeout(function(){if(!window.UNITS){var v=document.getElementById("view");if
 <div id="zoom" aria-label="拡大"><button aria-label="とじる">✕</button><img alt="拡大した図"></div>
 <script src="data/units.js"></script>
 <script>
-{
+(function () {
 const U = window.UNITS || [];
 const KEY = "chibaDrill.math.v1";
 let rec = {};
@@ -286,7 +286,7 @@ document.getElementById("dlgn").onclick = () => document.getElementById("dlg").c
 document.getElementById("dlgy").onclick = () => { rec = {}; save(); document.getElementById("dlg").classList.remove("on"); home(); };
 window.addEventListener("hashchange", route);
 route();
-}
+})();
 </script>
 </body>
 </html>
