@@ -112,6 +112,9 @@ img.mz{display:block;width:100%;max-width:760px;margin:0 auto;background:#fff;bo
 .qt .fr{font-size:.9em}
 .r{color:var(--red)}.bl{color:var(--blue)}.mk{background:light-dark(#fff3a6,#5a4d00)}
 .exfig{display:block;margin:8px auto 0;width:min(330px,100%);background:#fff;border-radius:8px;padding:4px}
+.rzu{margin:10px auto 0;max-width:560px}
+.rzh{font-size:13px;font-weight:700;color:#666;margin-bottom:4px}
+.rzu img.mz{max-width:560px;border:1px solid #ddd}
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .judge button{min-height:56px;border-radius:14px;font-size:19px;font-weight:700;border:3px solid}
 .judge .o{border-color:var(--ok);color:var(--ok);background:transparent}
@@ -170,6 +173,7 @@ function kx(p) {
   if (e["ミス"]) out.push(`<div class="ln"><span class="lab L3">よくある間違い</span><div>${mk(e["ミス"])}</div></div>`);
   if (e["覚える"]) out.push(`<div class="ln"><span class="lab L4">覚える1行</span>${memo(e["覚える"])}</div>`);
   if (e["図"]) out.push(`<img class="exfig" src="${esc(e["図"])}" alt="解説の図">`);
+  if (e["参考図"]) out.push(`<div class="rzu"><div class="rzh">参考書の図（タップで大きくなります）</div><img class="mz" src="${esc(e["参考図"])}" alt="参考書の図" loading="lazy"></div>`);
   if (e["まとめ"]) { const m = (CUR && CUR.matome || []).find(m => m.fig === e["まとめ"]); out.push(`<details class="mtref"><summary>まとめで確認：${esc(m ? m.t : "")}</summary><img class="mz" src="${esc(e["まとめ"])}" alt="" loading="lazy"></details>`); }
   return '<div class="kx">' + out.join("") + "</div>";
 }
