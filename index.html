@@ -182,7 +182,7 @@ function card(u, p, review) {
   const s = st(u, p);
   const hint = p.hint === "rule" ? `<div class="hint">使うルールをタップ<div class="chips">${(u.rules || []).map((r, i) => `<button class="chip" data-chip>${"①②③④"[i]} ${esc(r.t.replace(/^ルール.\s*/, ""))}</button>`).join("")}</div></div>` : p.hint ? `<div class="hint">ヒント：${esc(p.hint)}</div>` : "";
   return `<section class="q ${s ? "done-" + s : ""}" id="q-${esc(p.id)}" data-id="${esc(p.id)}">
-   <div class="qtop"><span class="qn">${esc(p.id)}</span>${p.star ? '<span class="star">★チャレンジ</span>' : ""}${p.hard ? '<span class="star">ムズ！</span>' : ""}${p.src ? `<span class="src">${esc(p.src)}</span>` : ""}${p.rate ? `<span class="rate">${esc(p.rate)}</span>` : ""}${s ? `<span class="st ${s}">${s === "o" ? "○ できた" : "✕ 解きなおし"}</span>` : ""}</div>
+   <div class="qtop"><span class="qn">${esc(p.no || p.id)}</span>${p.star ? '<span class="star">★チャレンジ</span>' : ""}${p.hard ? '<span class="star">ムズ！</span>' : ""}${p.src ? `<span class="src">${esc(p.src)}</span>` : ""}${p.rate ? `<span class="rate">${esc(p.rate)}</span>` : ""}${s ? `<span class="st ${s}">${s === "o" ? "○ できた" : "✕ 解きなおし"}</span>` : ""}</div>
    <div class="qt">${mk(p.q)}</div>
    ${p.choices ? `<ul class="choices">${p.choices.map(c => `<li>${mk(c)}</li>`).join("")}</ul>` : ""}
    ${p.fig ? `<img class="fig" src="${esc(p.fig)}" alt="問題の図">` : ""}
