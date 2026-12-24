@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>記録を読みこんでいます</title></head>
+<body style="font:18px/1.8 sans-serif;text-align:center;padding-top:30vh;color:#5b4a50">前のドリルの記録を読みこんでいます…
+<script>
+// 平均点ドリル（新版）から開かれ、この住所に残っている記録を新版に渡してすぐもどる。ここの記録は変えない。
+(function () {
+  var r = {}, a = [], b = [], k, q;
+  try { r = JSON.parse(localStorage.getItem("chibaDrill.math.v1") || "{}") || {}; } catch (e) {}
+  for (k in r) if (r[k] && (r[k].s === "o" || r[k].s === "x")) a.push([k, r[k].s, r[k].n || 0, (r[k].t || 0).toString(36)].join("~"));
+  for (k in r.kt || {}) for (q in r.kt[k]) b.push([k, q, r.kt[k][q]].join("~"));
+  location.replace("https://inasato-apps.pages.dev/chiba-drill3/#old1=" + encodeURI(a.join("!") + "*" + b.join("!")));
+})();
+</script></body></html>
